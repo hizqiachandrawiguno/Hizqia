@@ -5751,14 +5751,14 @@
     110
    ],
    "kind": "grass",
-   "y": 1640
+   "y": 1600
   },
   "layers": [
    {
     "type": "rays",
     "center": [
      540,
-     900
+     860
     ],
     "colors": [
      [
@@ -5779,17 +5779,17 @@
     "type": "starburst",
     "t": 0,
     "x": 540,
-    "y": 900,
-    "r": 300,
+    "y": 880,
+    "r": 260,
     "static": true
    },
    {
     "type": "disc",
     "center": [
      540,
-     900
+     880
     ],
-    "r": 300,
+    "r": 250,
     "color": [
      255,
      238,
@@ -5799,25 +5799,25 @@
    {
     "type": "actor",
     "sprite": "sumur",
-    "x": 170,
-    "y": 1340,
-    "scale": 1.3,
+    "x": 190,
+    "y": 1215,
+    "scale": 1.1,
     "anchor": "bottom"
    },
    {
     "type": "actor",
     "sprite": "unta",
-    "x": 930,
-    "y": 1330,
-    "scale": 1.1,
+    "x": 900,
+    "y": 1205,
+    "scale": 0.92,
     "anchor": "bottom"
    },
    {
     "type": "actor",
     "sprite": "person",
     "x": 520,
-    "y": 1330,
-    "scale": 1.6,
+    "y": 1185,
+    "scale": 1.25,
     "anchor": "bottom",
     "opts": {
      "robe": [
@@ -5833,45 +5833,44 @@
       28
      ],
      "staff": false
-    },
-    "nocap": true
+    }
    },
    {
     "type": "actor",
     "sprite": "buyung",
-    "x": 690,
-    "y": 1010,
-    "scale": 1.7,
+    "x": 664,
+    "y": 948,
+    "scale": 1.4,
     "anchor": "bottom"
    },
    {
     "type": "label",
     "text": "SATU KISAH  ·  VIDEO 10",
     "x": 510,
-    "y": 330,
+    "y": 435,
     "t": 0,
     "style": "tag",
-    "size": 44,
+    "size": 42,
     "angle": -2
    },
    {
     "type": "label",
     "text": "RIBKA",
     "x": 510,
-    "y": 1440,
+    "y": 1335,
     "t": 0,
     "style": "gold",
-    "size": 210,
+    "size": 170,
     "angle": -3
    },
    {
     "type": "label",
     "text": "HANYA MEMBERI MINUM?",
     "x": 510,
-    "y": 1625,
+    "y": 1490,
     "t": 0,
     "style": "brick",
-    "size": 64,
+    "size": 58,
     "angle": 2
    }
   ]

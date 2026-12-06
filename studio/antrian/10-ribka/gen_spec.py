@@ -53,12 +53,12 @@ spec={"meta":{"tokoh":"Ribka","video_no":10,"tag":"TOKOH ALKITAB  ·  VIDEO 10",
    dict(PH(0,540,RIBKA,1.2,anim=[twn("x",500,560,0,3)]),id="rb"),actor("buyung",540,1100,0.9,follow={"id":"rb","dx":0,"dy":-310,"t":[0,9]}),
    lab("MEMBERI MINUM\nUNTA-UNTA","memberi minum unta-unta","paper",76,y=520),lab("SEORANG\nASING","seorang asing","brick",90,y=520),lab("MENGUBAH SELURUH\nHIDUPNYA","mengubah seluruh hidupnya","gold",68,y=520)]},
  "scenes":scenes,"sprites":sprites,
- "thumbnail":{"bg":[20,142,158],"foreground":{"color":[18,96,110],"kind":"grass","y":1640},"layers":[dict(type="rays",center=[540,900],colors=[[70,206,206],[20,142,158]],n=22,speed=0.0),
-   dict(type="starburst",t=0,x=540,y=900,r=300,static=True),dict(type="disc",center=[540,900],r=300,color=[255,238,170]),
-   actor("sumur",170,1340,1.3),actor("unta",930,1330,1.1),
-   dict(actor("person",520,1330,1.6,RIBKA),nocap=True),actor("buyung",690,1010,1.7),
-   dict(type="label",text="SATU KISAH  ·  VIDEO 10",x=510,y=330,t=0,style="tag",size=44,angle=-2),
-   dict(type="label",text="RIBKA",x=510,y=1440,t=0,style="gold",size=210,angle=-3),
-   dict(type="label",text="HANYA MEMBERI MINUM?",x=510,y=1625,t=0,style="brick",size=64,angle=2)]}}
+ "thumbnail":{"bg":[20,142,158],"foreground":{"color":[18,96,110],"kind":"grass","y":1600},"layers":[dict(type="rays",center=[540,860],colors=[[70,206,206],[20,142,158]],n=22,speed=0.0),
+   dict(type="starburst",t=0,x=540,y=880,r=260,static=True),dict(type="disc",center=[540,880],r=250,color=[255,238,170]),
+   actor("sumur",190,1215,1.1),actor("unta",900,1205,0.92),
+   actor("person",520,1185,1.25,RIBKA),actor("buyung",664,948,1.4),
+   dict(type="label",text="SATU KISAH  ·  VIDEO 10",x=510,y=435,t=0,style="tag",size=42,angle=-2),
+   dict(type="label",text="RIBKA",x=510,y=1335,t=0,style="gold",size=170,angle=-3),
+   dict(type="label",text="HANYA MEMBERI MINUM?",x=510,y=1490,t=0,style="brick",size=58,angle=2)]}}
 json.dump(spec,open("spec.json","w",encoding="utf-8"),ensure_ascii=False,indent=1)
 print("ok",len(scenes))
