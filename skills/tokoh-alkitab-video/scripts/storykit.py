@@ -76,6 +76,8 @@ def _map_thumb_layers(layers):
             if "r" in L: L["r"] = L["r"] * 0.85
         elif t == "hill":
             L["base"] = TY(L["base"]); L["amp"] = L.get("amp", 50) * 0.7
+        elif t == "starburst" and "x" in L:
+            L["x"] = TX(L["x"]); L["y"] = TY(L["y"]); L["r"] = L.get("r", 120) * 0.7
         elif t == "actor":
             L["x"] = TX(L["x"]); L["y"] = TY(L["y"]); L["scale"] = L.get("scale", 1.0) * 0.9
         elif t == "label":
@@ -1355,7 +1357,7 @@ def thumbnail(spec):
     for L in th["layers"]:
         if L["type"] == "label":
             L.setdefault("zone", "thumb")
-        elif L["type"] == "actor" and L.get("sprite") == "person" and not LAND and L.get("scale", 1.0) > 1.3:
+        elif L["type"] == "actor" and L.get("sprite") == "person" and not LAND and not L.get("nocap") and L.get("scale", 1.0) > 1.3:
             L["scale"] = 1.3   # tokoh besar menutupi wajah oleh label; batasi tinggi supaya kepala berada di bawah teks
     return draw_scene(spec, {"bg": th.get("bg", (140, 44, 36)), "layers": th["layers"], "foreground": th.get("foreground")}, 99.0, 3)
 
