@@ -122,12 +122,18 @@ def to_landscape(spec):
     for sc in spec["scenes"]:
         sc["layers"] = _map_layers(sc.get("layers", []))
         if "camera" in sc: sc["camera"] = _map_anim(sc["camera"])
+        for c in sc.get("camera3d", []):
+            if "dx" in c: c["dx"] = [v * KX for v in c["dx"]]
+            if "dy" in c: c["dy"] = [v * KY for v in c["dy"]]
         for c in sc.get("camera", []):
             for p, f in (("cx", _mx), ("cy", _my)):
                 if p in c: c[p] = [f(c[p][0]), f(c[p][1])]
         if "foreground" in sc and sc["foreground"] and "y" in sc["foreground"]:
             sc["foreground"]["y"] = FG_Y
     h = spec["hook"]; h["layers"] = _map_layers(h.get("layers", []), hook=True)
+    for c in h.get("camera3d", []) or []:
+        if "dx" in c: c["dx"] = [v * KX for v in c["dx"]]
+        if "dy" in c: c["dy"] = [v * KY for v in c["dy"]]
     if h.get("foreground"): h["foreground"]["y"] = FG_Y
     th = spec.get("thumbnail")
     if th:
@@ -720,6 +726,17 @@ def shift_layer(L, dy):
 
 
 _IDS = {}
+_CAM3 = None   # (dx, dy, zoom) kamera 3D semu (paralaks) untuk adegan yang sedang digambar
+
+def cam3(x, y, d):
+    """Transformasi paralaks: lapisan dekat (d besar) bergeser dan membesar lebih banyak daripada lapisan jauh."""
+    if _CAM3 is None:
+        return x, y, 1.0
+    dx, dy, z = _CAM3
+    s = 1 + (z - 1) * d
+    hc = H * 0.62
+    return CX + (x - CX) * s - dx * d, hc + (y - hc) * s - dy * d, s
+
 
 def actor_xy(L, t):
     """Posisi (x, y) sebuah aktor pada waktu t, termasuk animasinya (dipakai oleh `follow`)."""
@@ -763,6 +780,10 @@ def draw_layer(cv, L, t, fi, idx, spec):
         d.polygon(pts, fill=tup(L.get("color", (30, 24, 20))) + (int(255 * L.get("alpha", 0.35)),), outline=EDGE)
         cv.paste(Image.alpha_composite(cv.convert("RGBA"), ov).convert("RGB"))
         return
+    if ty in ("rays", "sun", "disc") and _CAM3 is not None:
+        L = dict(L); cx_, cy_, k_ = cam3(L["center"][0], L["center"][1], L.get("depth", 0.25 if ty != "rays" else 0.1))
+        L["center"] = [cx_, cy_]
+        if "r" in L: L["r"] = L["r"] * k_
     if ty == "rays":
         rays(cv, L["center"][0], L["center"][1], t * L.get("speed", 0.2), L.get("n", 24), tup(L["colors"][0]), tup(L["colors"][1]))
     elif ty == "sun":
@@ -773,8 +794,12 @@ def draw_layer(cv, L, t, fi, idx, spec):
         x, y, r = L["center"][0], L["center"][1], L["r"]
         d.ellipse((x - r, y - r, x + r, y + r), fill=tup(L.get("color", GOLD)), outline=EDGE, width=6)
     elif ty == "hill":
-        spr, l, tp = hill(tup(L["color"]), L["base"], L.get("amp", 50), L.get("freq", 150), L.get("phase", 0), width=W + 700)
-        place_tl(cv, spr, l - 100 - ((t * L.get("drift", 0)) % 300), tp)
+        base_, amp_, off_ = L["base"], L.get("amp", 50), 0.0
+        if _CAM3 is not None:
+            d_ = L.get("depth", 0.5)
+            _, base_, k_ = cam3(CX, L["base"], d_); amp_ = amp_ * k_; off_ = _CAM3[0] * d_
+        spr, l, tp = hill(tup(L["color"]), base_, amp_, L.get("freq", 150), L.get("phase", 0), width=W + 700)
+        place_tl(cv, spr, l - 100 - ((t * L.get("drift", 0)) % 300) - off_, tp)
     elif ty == "water":
         d = ImageDraw.Draw(cv)
         for i, col in enumerate(L["colors"]):
@@ -793,6 +818,8 @@ def draw_layer(cv, L, t, fi, idx, spec):
             tx, ty = actor_xy(_IDS[fo["id"]], t)
             x, y = tx + fo.get("dx", 0), ty + fo.get("dy", 0)
             rot += fo.get("rot", 0.0)
+        if _CAM3 is not None and "pivot" not in L:
+            x, y, k = cam3(x, y, L.get("depth", 1.0)); sc *= k
         if sc <= 0.001 or al <= 0.001:
             return
         if "pivot" in L:
@@ -919,6 +946,10 @@ def draw_scene(spec, sc, t, fi, shift=0):
     layers = sc.get("layers", [])
     last_hill = None
     _IDS.clear()
+    global _CAM3
+    c3 = sc.get("camera3d")
+    _CAM3 = (eval_prop(c3, "dx", t, 0.0), eval_prop(c3, "dy", t, 0.0), eval_prop(c3, "zoom", t, 1.0)) if c3 else None
+    nh = 0
     for L in layers:
         if "id" in L:
             _IDS[L["id"]] = shift_layer(L, shift)
@@ -928,7 +959,10 @@ def draw_scene(spec, sc, t, fi, shift=0):
         L2 = _IDS.get(L.get("id")) or shift_layer(L, shift)
         if L2["type"] == "hill":
             last_hill = L2["color"]
+            if "depth" not in L2:
+                L2 = dict(L2); L2["depth"] = 0.45 + 0.2 * nh; nh += 1
         draw_layer(cv, L2, t, fi, i, spec)
+    _CAM3 = None
     fg = sc.get("foreground", "auto")
     if fg == "auto":
         fg = {"color": last_hill} if last_hill else None
@@ -958,7 +992,7 @@ def draw_hook(spec, t, fi):
     layers = list(h.get("layers", []))
     if m.get("tag") and h.get("auto_tag", True):
         layers.append({"type": "label", "text": m["tag"], "style": "tag", "size": 38, "x": TAG_XY[0], "y": TAG_XY[1], "t": 0.0, "angle": -2, "fixed": True})
-    return draw_scene(spec, {"bg": h.get("bg", (140, 44, 36)), "layers": layers, "foreground": h.get("foreground")}, t, fi)
+    return draw_scene(spec, {"bg": h.get("bg", (140, 44, 36)), "layers": layers, "foreground": h.get("foreground"), "camera3d": h.get("camera3d")}, t, fi)
 
 
 OUTRO_DEFAULT = {"question": 0.2, "sentence": 2.3, "follow": 3.3, "share": 3.9, "komen": 4.5}

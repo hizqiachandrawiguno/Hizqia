@@ -387,6 +387,30 @@
   ]
  ],
  "hook": {
+  "camera3d": [
+   {
+    "t": [
+     0,
+     8
+    ],
+    "dx": [
+     -70,
+     70
+    ],
+    "ease": "io"
+   },
+   {
+    "t": [
+     0,
+     8
+    ],
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "ease": "io"
+   }
+  ],
   "bg": [
    240,
    214,
@@ -642,7 +666,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.2
+   "intensity": 0.2,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      -70,
+      70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Hamba itu mengambil sepuluh ekor unta",
@@ -813,7 +872,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.25
+   "intensity": 0.25,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      70,
+      -70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Ia berdoa,",
@@ -928,7 +1022,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.2
+   "intensity": 0.2,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      -70,
+      70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Gadis yang berkata,",
@@ -1027,7 +1156,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.2
+   "intensity": 0.2,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      70,
+      -70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Sebelum ia selesai berdoa,",
@@ -1173,7 +1337,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.25
+   "intensity": 0.25,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      -70,
+      70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Hamba itu berlari mendapatkannya,",
@@ -1301,7 +1500,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.25
+   "intensity": 0.25,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      70,
+      -70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Setelah memberinya minum,",
@@ -1480,7 +1714,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.25
+   "intensity": 0.25,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      -70,
+      70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Orang itu mengamat-amatinya",
@@ -1605,7 +1874,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.2
+   "intensity": 0.2,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      70,
+      -70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Hamba itu bertanya,",
@@ -1719,7 +2023,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.25
+   "intensity": 0.25,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      -70,
+      70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Ribka berlari menceritakan",
@@ -1860,7 +2199,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.25
+   "intensity": 0.25,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      70,
+      -70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Hamba itu menceritakan semuanya.",
@@ -1975,7 +2349,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.25
+   "intensity": 0.25,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      -70,
+      70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Keesokan paginya,",
@@ -2092,7 +2501,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.2
+   "intensity": 0.2,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      70,
+      -70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Mereka memberkati Ribka,",
@@ -2232,7 +2676,42 @@
      "ease": "io"
     }
    ],
-   "intensity": 0.25
+   "intensity": 0.25,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      -70,
+      70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Menjelang senja,",
@@ -2386,7 +2865,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.2
+   "intensity": 0.2,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      70,
+      -70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Ishak membawa Ribka",
@@ -2485,7 +2999,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.2
+   "intensity": 0.2,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      -70,
+      70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "dan mengambil dia menjadi istrinya",
@@ -2604,7 +3153,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.2
+   "intensity": 0.2,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      70,
+      -70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Kisah ini ada di kitab",
@@ -2681,7 +3265,42 @@
      "angle": 0
     }
    ],
-   "intensity": 0.15
+   "intensity": 0.15,
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      -70,
+      70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   },
   {
    "start_at": "Kebaikan kecil",
@@ -2799,7 +3418,42 @@
      "F#4"
     ],
     "step": 0.7
-   }
+   },
+   "camera3d": [
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dx": [
+      70,
+      -70
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "ease": "io"
+    },
+    {
+     "t": [
+      0,
+      12
+     ],
+     "dy": [
+      10,
+      -10
+     ],
+     "ease": "io"
+    }
+   ]
   }
  ],
  "sprites": {

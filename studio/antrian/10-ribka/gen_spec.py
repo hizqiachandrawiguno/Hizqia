@@ -45,8 +45,11 @@ s="Kisah ini ada di kitab"
 scenes.append(sc(s,[240,222,170],[dict(type="sun",center=[510,560],r=250,speed=0.1)]+land([170,166,92],[112,126,60])+[actor("kitab",510,1150,1.6,anim=[twn("scale",0.001,1.6,0,0.5,"back")]),lab("Kejadian 24","Kejadian","paper",76)],intensity=0.15))
 s="Kebaikan kecil"
 scenes.append(sc(s,[252,236,190],[dict(type="sun",center=[540,520],r=260,speed=0.15)]+gr()+[dict(P(0,540,RIBKA,1.4),id="rb"),actor("buyung",540,950,1.0,follow={"id":"rb","dx":0,"dy":-360,"t":[0,9]}),lab("Kebaikan kecil","Kebaikan kecil","gold",96),lab("Allah menuntun","Allah menuntun","paper",84)],intensity=0.15,oud={"notes":["D4","F#4","A4","D5","A4","F#4"],"step":0.7}))
+for i,_sc in enumerate(scenes):
+    sg=1 if i%2==0 else -1
+    _sc["camera3d"]=[{"t":[0,12],"dx":[-70*sg,70*sg],"ease":"io"},{"t":[0,12],"zoom":[1.0,1.12],"ease":"io"},{"t":[0,12],"dy":[10,-10],"ease":"io"}]
 spec={"meta":{"tokoh":"Ribka","video_no":10,"tag":"TOKOH ALKITAB  ·  VIDEO 10","auto":True,"ground_shift":110,"hook_end":0,"outro_start":0,"total":0},"spoken":sp,
- "hook":{"bg":SAND,"foreground":{"color":[184,146,90],"kind":"sand","y":1500},"layers":[dict(type="sun",center=[540,880],r=190,color=[255,236,170],ray_color=[255,224,150],n=24,speed=0.1),actor("sumur",300,1450,1.2),actor("unta",820,1450,0.9),
+ "hook":{"camera3d":[{"t":[0,8],"dx":[-70,70],"ease":"io"},{"t":[0,8],"zoom":[1.0,1.12],"ease":"io"}],"bg":SAND,"foreground":{"color":[184,146,90],"kind":"sand","y":1500},"layers":[dict(type="sun",center=[540,880],r=190,color=[255,236,170],ray_color=[255,224,150],n=24,speed=0.1),actor("sumur",300,1450,1.2),actor("unta",820,1450,0.9),
    dict(PH(0,540,RIBKA,1.2,anim=[twn("x",500,560,0,3)]),id="rb"),actor("buyung",540,1100,0.9,follow={"id":"rb","dx":0,"dy":-310,"t":[0,9]}),
    lab("MEMBERI MINUM\nUNTA-UNTA","memberi minum unta-unta","paper",76,y=520),lab("SEORANG\nASING","seorang asing","brick",90,y=520),lab("MENGUBAH SELURUH\nHIDUPNYA","mengubah seluruh hidupnya","gold",68,y=520)]},
  "scenes":scenes,"sprites":sprites,
