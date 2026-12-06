@@ -1126,7 +1126,10 @@ def _init(spec_path):
 
 def _job(args):
     fi, outdir = args
-    render_frame(fi).save(os.path.join(outdir, "f%04d.jpg" % fi), quality=90)
+    path = os.path.join(outdir, "f%04d.jpg" % fi)
+    if os.path.exists(path) and os.path.getsize(path) > 2000:
+        return fi   # lanjutkan render yang terputus
+    render_frame(fi).save(path, quality=90)
     return fi
 
 
@@ -1403,7 +1406,7 @@ def main():
         with open(os.path.join(outdir, "timeline.env"), "w") as f:
             f.write("HOOK=%.3f\nVO_DELAY=0.000\nOUTRO_START=%.3f\nTOTAL=%.3f\n" % (m["hook_end"], m["outro_start"], m["total"]))
         nframes = int(m["total"] * FPS)
-        with Pool(max(1, os.cpu_count() or 2), initializer=_init, initargs=(spec_path,)) as p:
+        with Pool(max(1, int(os.environ.get("STORYKIT_PROCS", os.cpu_count() or 2))), initializer=_init, initargs=(spec_path,)) as p:
             for i, _ in enumerate(p.imap_unordered(_job, [(fi, fr) for fi in range(nframes)], chunksize=6)):
                 if i % 100 == 0:
                     print("frame", i, "/", nframes, flush=True)
